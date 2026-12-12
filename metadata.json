@@ -1,0 +1,6 @@
+{
+  "name": "EINSOF DIGIT",
+  "description": "Agence de services digitaux intégrés à Conakry, Guinée : création de sites web full stack, développement de logiciels métiers et gestion professionnelle des réseaux sociaux.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

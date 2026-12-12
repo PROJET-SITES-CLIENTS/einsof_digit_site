@@ -1,0 +1,297 @@
+@import "tailwindcss";
+
+@theme {
+  --color-void: #050608;
+  --color-obsidian: #0B0D12;
+  --color-carbon: #11141C;
+  --color-canvas: #050608;
+  --color-surface: #0D1017;
+  --color-ink: #F5F7FA;
+  --color-muted: #9CA3B2;
+  /* Liquid brushed metallic gold */
+  --color-gold: #D4AF37;
+  --color-gold-bright: #F0D47A;
+  --color-gold-mid: #C89B2B;
+  --color-gold-deep: #8C6812;
+  --color-line: rgba(255, 255, 255, 0.09);
+
+  /* Strictly 2 refined font families: Outfit (sleek balanced display) + Plus Jakarta Sans (UI/body) */
+  --font-serif: "Outfit", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --font-sans: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    font-family: var(--font-sans);
+    background-color: #050608;
+    color: #F5F7FA;
+    color-scheme: dark;
+    overflow-x: clip;
+  }
+
+  body {
+    background-color: #050608;
+    color: #F5F7FA;
+    font-size: 16px;
+    line-height: 1.65;
+    letter-spacing: 0.005em;
+    overflow-x: clip;
+  }
+
+  h1, h2, h3, .font-display {
+    font-family: var(--font-serif);
+    letter-spacing: -0.025em;
+    text-wrap: balance;
+  }
+
+  :focus-visible {
+    outline: 2px solid #F0D47A;
+    outline-offset: 3px;
+  }
+}
+
+/* Deep obsidian spotlight atmosphere */
+.obsidian-hero-bg {
+  background:
+    radial-gradient(55% 60% at 72% 46%, rgba(212, 175, 55, 0.14) 0%, rgba(140, 104, 18, 0.05) 45%, transparent 72%),
+    radial-gradient(45% 50% at 15% 18%, rgba(255, 255, 255, 0.035) 0%, transparent 65%),
+    #050608;
+}
+
+.obsidian-glow-center {
+  background:
+    radial-gradient(58% 60% at 50% 45%, rgba(212, 175, 55, 0.16) 0%, rgba(200, 155, 43, 0.04) 50%, transparent 75%),
+    #050608;
+}
+
+.champagne-glow-dark {
+  background:
+    radial-gradient(55% 60% at 84% 18%, rgba(240, 212, 122, 0.18) 0%, rgba(200, 155, 43, 0.04) 48%, transparent 74%),
+    radial-gradient(40% 48% at 14% 86%, rgba(200, 155, 43, 0.11) 0%, transparent 65%);
+}
+
+/* Ultra-discreet architectural coordinate grid fading softly into obsidian */
+.grid-fade-dark {
+  background-image:
+    linear-gradient(to right, rgba(255, 255, 255, 0.016) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(255, 255, 255, 0.016) 1px, transparent 1px);
+  background-size: 96px 96px;
+  mask-image: radial-gradient(ellipse 72% 62% at 50% 42%, black 12%, transparent 82%);
+  -webkit-mask-image: radial-gradient(ellipse 72% 62% at 50% 42%, black 12%, transparent 82%);
+}
+
+/* Subtle architectural grid for inner high-contrast light/editorial bands */
+.hero-mesh-light {
+  background:
+    radial-gradient(52% 48% at 50% 6%, rgba(212, 175, 55, 0.16) 0%, rgba(200, 155, 43, 0.04) 48%, transparent 74%),
+    #050608;
+}
+
+.grid-fade-light {
+  background-image:
+    linear-gradient(to right, rgba(11, 13, 18, 0.05) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(11, 13, 18, 0.05) 1px, transparent 1px);
+  background-size: 64px 64px;
+  mask-image: radial-gradient(ellipse 80% 70% at 50% 40%, black 35%, transparent 100%);
+  -webkit-mask-image: radial-gradient(ellipse 80% 70% at 50% 40%, black 35%, transparent 100%);
+}
+
+/* Liquid brushed metallic gold text */
+.metallic-gold-text {
+  background: linear-gradient(115deg, #FFF1BF 0%, #F0D47A 28%, #D4AF37 56%, #B4861C 80%, #F5DC8B 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.metallic-gold-text-dark {
+  background: linear-gradient(120deg, #7D5B0F 0%, #B4861C 38%, #D4AF37 64%, #8C6812 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.metallic-gold-text-light {
+  background: linear-gradient(115deg, #FFF3C9 0%, #F0D47A 40%, #C89B2B 74%, #F7E199 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.metallic-gold-bg {
+  background: linear-gradient(135deg, #F0D47A 0%, #D4AF37 48%, #B2841B 100%);
+}
+
+/* Deep cinematic elevation */
+.shadow-studio {
+  box-shadow:
+    0 1px 0 rgba(255, 255, 255, 0.06) inset,
+    0 16px 40px -18px rgba(0, 0, 0, 0.75);
+}
+
+.shadow-studio-lg {
+  box-shadow:
+    0 1px 0 rgba(255, 255, 255, 0.08) inset,
+    0 32px 80px -24px rgba(0, 0, 0, 0.9),
+    0 24px 64px -32px rgba(212, 175, 55, 0.16);
+}
+
+/* Subtle dark glass card hover */
+.card-obsidian {
+  background: linear-gradient(180deg, rgba(17, 20, 28, 0.92) 0%, rgba(11, 13, 18, 0.96) 100%);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  transition:
+    transform 320ms cubic-bezier(0.22, 1, 0.36, 1),
+    border-color 260ms ease,
+    box-shadow 320ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.card-obsidian:hover {
+  transform: translateY(-4px);
+  border-color: rgba(240, 212, 122, 0.42);
+  box-shadow:
+    0 24px 60px -24px rgba(0, 0, 0, 0.85),
+    0 12px 36px -22px rgba(212, 175, 55, 0.22);
+}
+
+/* Preserved class name for inner pages that use card-elevated */
+.card-elevated {
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  transition:
+    transform 300ms cubic-bezier(0.22, 1, 0.36, 1),
+    border-color 260ms ease,
+    box-shadow 300ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.card-elevated:hover {
+  transform: translateY(-3px);
+  border-color: rgba(240, 212, 122, 0.42);
+}
+
+/* Crisp GPU-only liquid-gold sweep button */
+.btn-gold-fill {
+  position: relative;
+  overflow: hidden;
+  isolation: isolate;
+  transition:
+    color 240ms cubic-bezier(0.22, 1, 0.36, 1),
+    border-color 240ms ease,
+    box-shadow 260ms ease,
+    transform 220ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.btn-gold-fill::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(120deg, #F5DC8B 0%, #D4AF37 55%, #F0D47A 100%);
+  transform: scaleX(0);
+  transform-origin: left center;
+  transition: transform 320ms cubic-bezier(0.22, 1, 0.36, 1);
+  z-index: -1;
+}
+
+.btn-gold-fill:hover::before,
+.btn-gold-fill:focus-visible::before {
+  transform: scaleX(1);
+}
+
+.btn-gold-fill:hover,
+.btn-gold-fill:focus-visible {
+  color: #050608;
+  border-color: #F0D47A;
+  box-shadow: 0 14px 36px -10px rgba(212, 175, 55, 0.42);
+}
+
+.btn-dark-fill {
+  position: relative;
+  overflow: hidden;
+  isolation: isolate;
+  transition:
+    color 240ms cubic-bezier(0.22, 1, 0.36, 1),
+    border-color 240ms ease,
+    transform 220ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.btn-dark-fill::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background-color: #F5F7FA;
+  transform: scaleX(0);
+  transform-origin: left center;
+  transition: transform 300ms cubic-bezier(0.22, 1, 0.36, 1);
+  z-index: -1;
+}
+
+.btn-dark-fill:hover::before,
+.btn-dark-fill:focus-visible::before {
+  transform: scaleX(1);
+}
+
+.btn-dark-fill:hover,
+.btn-dark-fill:focus-visible {
+  color: #050608;
+  border-color: #F5F7FA;
+}
+
+/* Smooth hairline link underline */
+.link-gold-line {
+  position: relative;
+}
+
+.link-gold-line::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  bottom: -4px;
+  width: 100%;
+  height: 1.5px;
+  background: linear-gradient(90deg, #D4AF37, #FFF1BF);
+  transform: scaleX(0);
+  transform-origin: left center;
+  transition: transform 260ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.link-gold-line:hover::after,
+.link-gold-line[data-active="true"]::after {
+  transform: scaleX(1);
+}
+
+/* 60fps compositor-only infinite marquee */
+@keyframes einsofMarquee {
+  0% {
+    transform: translate3d(0, 0, 0);
+  }
+  100% {
+    transform: translate3d(-50%, 0, 0);
+  }
+}
+
+.marquee-track {
+  display: flex;
+  width: max-content;
+  animation: einsofMarquee 34s linear infinite;
+  will-change: transform;
+}
+
+.marquee-wrap:hover .marquee-track {
+  animation-play-state: paused;
+}
+
+/* Respect prefers-reduced-motion strictly */
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  .marquee-track {
+    animation: none;
+    transform: none;
+  }
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
